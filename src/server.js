@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { pathToFileURL } from 'node:url';
 import express from 'express';
 import { PORT, RESOURCES, UPSTREAM_BASE_URL } from './config.js';

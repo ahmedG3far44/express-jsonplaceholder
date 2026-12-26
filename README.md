@@ -6,14 +6,33 @@ A small **Express 5** REST API that serves public [JSONPlaceholder](https://json
 
 - Node.js >= 20 (uses the built-in `fetch` API)
 
+## Environment Variables
+
+Copy the committed `.env.example` file to `.env` to configure the server locally:
+
+```bash
+cp .env.example .env
+# PowerShell: Copy-Item .env.example .env
+```
+
+`.env` is listed in `.gitignore` and is never committed; only `.env.example` is tracked.
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `PORT` | `3000` | Port the Express server listens on |
+| `JSONPLACEHOLDER_BASE_URL` | `https://jsonplaceholder.typicode.com` | Upstream JSONPlaceholder host (can point to a local mock) |
+
+Values are loaded automatically via `dotenv/config` in `src/server.js`.
+
 ## Getting Started
 
 ```bash
 npm install
+cp .env.example .env
 npm start
 ```
 
-The server listens on `http://localhost:3000` by default. Use `npm run dev` to restart automatically on file changes. Copy `.env.example` to `.env` to customize `PORT` or the upstream URL.
+The server listens on `http://localhost:3000` by default. Use `npm run dev` to restart automatically on file changes.
 
 ## Routes
 
